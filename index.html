@@ -259,7 +259,7 @@ DRAM • SSD • Embedded Memory & Storage
 </p>
 
 
-<button onclick="location.href='mailto:scotty@deracle.co.kr'">
+<button id="hero-quote-btn" type="button">
     Request a Quote
 </button>
 
@@ -319,10 +319,9 @@ Our strength lies in flexible sourcing, technical coordination, and responsive s
           </div>
         </div>
 
-   </div> <!-- 제품 3종 가로 정렬 종료 (235번 줄) -->
-      </div> <!-- 내부 격리 캔버스 종료 (236번 줄) -->
-    </div> <!-- company-image 전체 비주얼 박스 종료 (여기를 새로 깔끔하게 닫아줍니다) -->
-</section> <!-- 기존에 밑에 있던 컴퍼니 섹션 종료 태그 -->
+      </div> <!-- 내부 격리 캔버스 종료 -->
+    </div> <!-- company-image 전체 비주얼 박스 종료 -->
+  </div>
 </section>
 <section id="memory" style="padding:80px 20px; text-align:center;">
 
@@ -678,7 +677,7 @@ SATA (2.5" / M.2 2280)
     <div style="flex:1; min-width:320px; background: #f8f9fb; padding: 35px; border-radius: 16px; border:1px solid #eef0f4; display:flex; flex-direction:column; justify-content:center;">
       <h3 style="margin-top:0; margin-bottom: 25px; font-size: 22px; color:#111; font-weight:bold;">Request a Quotation</h3>
       
-      <form action="https://formsubmit.co/scotty@deracle.co.kr" method="POST" style="margin:0;">
+      <form id="quote-form" action="https://formsubmit.co/scotty@deracle.co.kr" method="POST" style="margin:0;">
         <input type="text" name="_honey" style="display:none">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="https://www.deracle.co.kr/index.html">
@@ -728,13 +727,13 @@ SATA (2.5" / M.2 2280)
           <div style="font-weight:bold; color:#4a6cf7;">P</div><div>+82 2 6010 8401</div>
           <div style="font-weight:bold; color:#4a6cf7;">F</div><div>+82 2 6010 8402</div>
           <div style="font-weight:bold; color:#4a6cf7;">M</div><div>+82 10 2005 3009</div>
-          <div style="font-weight:bold; color:#4a6cf7;">E</div><div>scotty@deracle.co.kr</div>
+          <div style="font-weight:bold; color:#4a6cf7;">E</div><div id="contact-email"></div>
         </div>
       </div>
 
       <!-- 구글 지도 (좌측 양식 높이에 맞춰 유연하게 꽉 채우도록 설정) -->
       <div style="flex:1; min-height:300px; width:100%;">
-        <iframe src="https://maps.google.com/maps?q=Woosung%20SB%20Tower%20II,%20220%20Gonghang-daero,%20Gangseo-gu,%20Seoul&output=embed" style="width:100%; height:100%; min-height:330px; border-radius:16px; border:0; box-shadow: 0 4px 12px rgba(0,0,0,0.05);"></iframe>
+        <iframe src="https://maps.google.com/maps?q=Woosung%20SB%20Tower%20II,%20220%20Gonghang-daero,%20Gangseo-gu,%20Seoul&hl=en&output=embed" style="width:100%; height:100%; min-height:330px; border-radius:16px; border:0; box-shadow: 0 4px 12px rgba(0,0,0,0.05);"></iframe>
       </div>
 
     </div>
@@ -744,6 +743,57 @@ SATA (2.5" / M.2 2280)
 <footer style="text-align:center; padding:30px; font-size:13px; color:#999;">
   © 2026 Deracle. All rights reserved.
 </footer>
+
+<script>
+(function () {
+  var u = "scotty";
+  var d = "deracle.co.kr";
+  var addr = u + "@" + d;
+
+  var emailEl = document.getElementById("contact-email");
+  if (emailEl) {
+    var link = document.createElement("a");
+    link.href = "mailto:" + addr;
+    link.textContent = addr;
+    link.style.color = "inherit";
+    link.style.textDecoration = "none";
+    emailEl.appendChild(link);
+  }
+
+  var heroBtn = document.getElementById("hero-quote-btn");
+  if (heroBtn) {
+    heroBtn.addEventListener("click", function () {
+      location.href = "mailto:" + addr;
+    });
+  }
+
+  var form = document.getElementById("quote-form");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      var msgField = form.querySelector('textarea[name="Message"]');
+      var msg = msgField ? msgField.value : "";
+      var urls = msg.match(/https?:\/\/[^\s]+/gi) || [];
+      var spamPatterns = [
+        /\bseo\s+services?\b/i,
+        /\bbacklinks?\b/i,
+        /\bcrypto\b/i,
+        /\bcasino\b/i,
+        /\bguest\s+post\b/i,
+        /\btelegram\s*:/i,
+        /\bwhatsapp\s*:/i
+      ];
+      var hasSpamPhrase = spamPatterns.some(function (re) {
+        return re.test(msg);
+      });
+
+      if (urls.length >= 2 || hasSpamPhrase) {
+        e.preventDefault();
+        alert("Inquiry blocked by spam filter. Please include at most one link and avoid promotional messages.");
+      }
+    });
+  }
+})();
+</script>
 
 </body>
 </html>
