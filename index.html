@@ -10,8 +10,13 @@
       "@type": "Organization",
       "@id": "https://www.deracle.co.kr/#organization",
       "name": "dERACLE Company",
+      "alternateName": "Deracle Company",
       "url": "https://www.deracle.co.kr/",
       "logo": "https://www.deracle.co.kr/logo.png",
+      "sameAs": [
+        "https://www.linkedin.com/in/scotty-kong-099758228/",
+        "https://share.google/kuTBa7WXxUNyjjUBe"
+      ],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "#903, Woosung SB Tower II, 220, Gonghang-daero",
@@ -33,7 +38,7 @@
           "name": "What products does dERACLE supply?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "dERACLE supplies industrial memory solutions including DDR3/4/5, SSD, eMMC, and customized TFT LCD display modules for industrial, medical, and gaming applications."
+            "text": "dERACLE supplies industrial memory solutions including DDR3/4/5, SSD, eMMC, customized TFT LCD display modules, industrial computing platforms, and gaming spare parts including non-OEM video cards."
           }
         },
         {
@@ -43,15 +48,23 @@
             "@type": "Answer",
             "text": "Yes, dERACLE is an official authorized supply partner of KOWIN products, providing reliable memory solutions worldwide."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Which regions does dERACLE support for gaming spare parts and video cards?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "dERACLE supports gaming spare parts and replacement non-OEM video cards across the United States, Europe, Australia, and South Korea."
+          }
         }
       ]
     },
-{
+    {
       "@type": "AboutPage",
       "mainEntity": {
         "@type": "Organization",
         "name": "dERACLE Company",
-        "description": "Professional supplier of industrial memory solutions and TFT LCD display modules.",
+        "description": "Professional supplier of KOWIN industrial memory solutions, TFT LCD display modules, industrial computing, and gaming spare parts.",
         "url": "https://www.deracle.co.kr/"
       }
     }
@@ -63,22 +76,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>dERACLE | KOWIN Memory, Industrial LCD & Gaming Parts </title>
-<meta name="description" content="dERACLE supplies KOWIN memory, SSD, eMMC, TFT LCD and gaming parts solutions.">
-<meta property="og:description" content="Industrial memory, SSD, eMMC, TFT LCD and gaming parts solutions by dERACLE.">
-
+<title>dERACLE | KOWIN Memory, Industrial LCD & Gaming Parts</title>
+<meta name="description" content="dERACLE supplies KOWIN memory, SSD, eMMC, TFT LCD, industrial computing, and gaming spare parts across the US, Europe, Australia, and Korea.">
 <meta name="author" content="DERACLE Co., Ltd.">
 
 <link rel="canonical" href="https://www.deracle.co.kr/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DERACLE">
-<meta property="og:title" content="dERACLE | Memory, TFT LCD & Gaming Parts">
-<meta property="og:description" content="Industrial memory, SSD, eMMC and TFT LCD solutions by dERACLE.">
+<meta property="og:title" content="dERACLE | KOWIN Memory, Industrial LCD & Gaming Parts">
+<meta property="og:description" content="Industrial memory, SSD, eMMC, TFT LCD, and gaming spare parts solutions by dERACLE.">
 <meta property="og:image" content="https://www.deracle.co.kr/company.jpg">
 <meta property="og:image:alt" content="DERACLE Industrial Display and Industrial Memory">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DERACLE | Industrial Display & Memory">
+<meta name="twitter:title" content="dERACLE | Industrial Display & Memory">
 <meta name="twitter:description" content="Official Authorized Channel of KOWIN. Industrial Display, DDR3, DDR4, DDR5 Memory, SSD and eMMC.">
 <meta name="twitter:image" content="https://www.deracle.co.kr/company.jpg">
 <meta name="twitter:image:alt" content="DERACLE Industrial Display and Industrial Memory">
@@ -211,12 +222,6 @@ nav a { margin-left:24px; text-decoration:none; color:#333;}
   height:260px;
   border-radius:12px;
   border:0;
-}
-
-.contact-grid {
-  display:grid;
-  grid-template-columns:20px 1fr;
-  gap:6px 12px;
 }
 
 @media (max-width:768px){
@@ -761,9 +766,10 @@ SATA (2.5" / M.2 2280)
   }
 
   var heroBtn = document.getElementById("hero-quote-btn");
-  if (heroBtn) {
+  var contactSec = document.getElementById("contact");
+  if (heroBtn && contactSec) {
     heroBtn.addEventListener("click", function () {
-      location.href = "mailto:" + addr;
+      contactSec.scrollIntoView({ behavior: "smooth" });
     });
   }
 
